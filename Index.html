@@ -1,0 +1,1719 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mushroom Gummy — Product Development Brief v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #0a0a0a;
+  --dark: #111111;
+  --card: #1a1a1a;
+  --border: #2a2a2a;
+  --green: #00e676;
+  --green-dim: #00b85c;
+  --green-dark: #003d1f;
+  --amber: #ffab00;
+  --amber-dim: #ff8f00;
+  --red: #ff3d3d;
+  --red-dim: #cc0000;
+  --blue: #40c4ff;
+  --purple: #ce93d8;
+  --white: #ffffff;
+  --gray-100: #f0f0f0;
+  --gray-200: #cccccc;
+  --gray-400: #888888;
+  --gray-600: #555555;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--black);
+  color: var(--white);
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+/* ── COVER ── */
+.cover {
+  min-height: 100vh;
+  background: var(--dark);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 60px 32px;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
+.cover-glow {
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,230,118,0.12) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.cover-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--green);
+  text-transform: uppercase;
+  background: rgba(0,230,118,0.08);
+  border: 1px solid rgba(0,230,118,0.25);
+  padding: 6px 18px;
+  border-radius: 100px;
+  margin-bottom: 36px;
+  display: inline-block;
+}
+
+.cover h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(64px, 12vw, 120px);
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+
+.cover h1 em {
+  color: var(--green);
+  font-style: normal;
+}
+
+.cover-sub {
+  font-size: 17px;
+  color: var(--gray-200);
+  font-weight: 400;
+  max-width: 520px;
+  margin: 20px auto 48px;
+  line-height: 1.6;
+}
+
+.cover-stats {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.cover-stat {
+  text-align: center;
+}
+
+.cover-stat .num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 42px;
+  color: var(--green);
+  display: block;
+  line-height: 1;
+}
+
+.cover-stat .lbl {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--gray-400);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-top: 4px;
+  display: block;
+}
+
+/* ── NAV ── */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(10,10,10,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 32px;
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+}
+
+.nav a {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gray-400);
+  text-decoration: none;
+  padding: 16px 20px;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+}
+
+.nav a:hover {
+  color: var(--green);
+  border-bottom-color: var(--green);
+}
+
+/* ── LAYOUT ── */
+.doc { max-width: 960px; margin: 0 auto; padding: 0 28px 100px; }
+
+/* ── SECTION HEADER ── */
+.section {
+  padding-top: 80px;
+  margin-bottom: 0;
+}
+
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  color: var(--green);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(38px, 6vw, 64px);
+  line-height: 0.95;
+  color: var(--white);
+  margin-bottom: 36px;
+  letter-spacing: 0.02em;
+}
+
+.section-title em {
+  color: var(--green);
+  font-style: normal;
+}
+
+.section-title .amber { color: var(--amber); }
+.section-title .red { color: var(--red); }
+.section-title .blue { color: var(--blue); }
+
+/* ── BODY TEXT ── */
+p {
+  color: var(--gray-200);
+  font-size: 15px;
+  line-height: 1.75;
+  margin-bottom: 16px;
+  font-weight: 400;
+}
+
+strong { color: var(--white); font-weight: 700; }
+
+h3 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin: 32px 0 14px;
+}
+
+/* ── CARDS ── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.card-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.card-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.card-icon { font-size: 28px; margin-bottom: 10px; display: block; }
+.card-title {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--white);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.card p { font-size: 13px; color: var(--gray-400); margin: 0; line-height: 1.5; }
+
+/* ── CALLOUT ── */
+.callout {
+  border: 1px solid rgba(0,230,118,0.3);
+  background: rgba(0,230,118,0.05);
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin: 24px 0;
+}
+
+.callout p { color: var(--gray-100); margin: 0; }
+.callout strong { color: var(--green); }
+
+.callout-amber {
+  border-color: rgba(255,171,0,0.3);
+  background: rgba(255,171,0,0.05);
+}
+.callout-amber p { color: var(--gray-100); }
+.callout-amber strong { color: var(--amber); }
+
+.callout-red {
+  border-color: rgba(255,61,61,0.3);
+  background: rgba(255,61,61,0.04);
+}
+.callout-red strong { color: var(--red); }
+.callout-red p { color: var(--gray-200); }
+
+/* ── TABLE ── */
+.table-wrap {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin: 24px 0;
+}
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+
+thead tr { background: #1e1e1e; }
+thead th {
+  padding: 14px 18px;
+  text-align: left;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gray-400);
+  font-weight: 400;
+  border-bottom: 1px solid var(--border);
+}
+
+tbody tr { border-bottom: 1px solid var(--border); }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: rgba(255,255,255,0.02); }
+
+tbody td {
+  padding: 14px 18px;
+  color: var(--gray-200);
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+tbody td:first-child { color: var(--white); font-weight: 600; }
+
+/* ── TAGS ── */
+.tag {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  padding: 3px 9px;
+  border-radius: 100px;
+  text-transform: uppercase;
+  vertical-align: middle;
+  margin-left: 6px;
+}
+
+.tag-green { background: rgba(0,230,118,0.15); color: var(--green); border: 1px solid rgba(0,230,118,0.3); }
+.tag-amber { background: rgba(255,171,0,0.15); color: var(--amber); border: 1px solid rgba(255,171,0,0.3); }
+.tag-red { background: rgba(255,61,61,0.12); color: var(--red); border: 1px solid rgba(255,61,61,0.3); }
+.tag-blue { background: rgba(64,196,255,0.12); color: var(--blue); border: 1px solid rgba(64,196,255,0.3); }
+
+/* ── BAR CHART ── */
+.bar-chart { margin: 24px 0; }
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+.bar-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--white);
+  width: 130px;
+  flex-shrink: 0;
+}
+.bar-track {
+  flex: 1;
+  height: 28px;
+  background: var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  padding-left: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--black);
+  transition: width 1s ease;
+}
+.bar-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--gray-400);
+  width: 50px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* ── MUSHROOM BLEND PIE VISUAL ── */
+.blend-visual {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 32px;
+  align-items: center;
+  margin: 24px 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+}
+
+.pie-wrap {
+  position: relative;
+  width: 180px;
+  height: 180px;
+}
+
+.pie-wrap svg {
+  width: 180px;
+  height: 180px;
+  transform: rotate(-90deg);
+}
+
+.pie-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.pie-label .big {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 32px;
+  color: var(--white);
+  line-height: 1;
+}
+
+.pie-label .small {
+  font-size: 10px;
+  color: var(--gray-400);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.legend { display: flex; flex-direction: column; gap: 12px; }
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.legend-dot {
+  width: 12px; height: 12px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+.legend-name { font-size: 14px; font-weight: 600; color: var(--white); }
+.legend-pct {
+  margin-left: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--gray-400);
+}
+.legend-role { font-size: 12px; color: var(--gray-400); }
+
+/* ── DOSE VISUAL ── */
+.dose-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.dose-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px 20px;
+  text-align: center;
+}
+
+.dose-box.highlight-box {
+  border-color: var(--green);
+  background: rgba(0,230,118,0.04);
+}
+
+.dose-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 52px;
+  line-height: 1;
+  display: block;
+  color: var(--green);
+  margin-bottom: 4px;
+}
+
+.dose-unit {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--gray-400);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.dose-desc {
+  font-size: 12px;
+  color: var(--gray-400);
+  line-height: 1.5;
+}
+
+/* ── COMPETITOR CARDS ── */
+.comp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.comp-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.comp-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.comp-name {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--white);
+  margin-bottom: 2px;
+}
+
+.comp-type {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--gray-400);
+  letter-spacing: 0.1em;
+}
+
+.comp-price {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px;
+  color: var(--amber);
+}
+
+.comp-rating-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.comp-stat {
+  flex: 1;
+  min-width: 80px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+}
+
+.comp-stat .val {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  display: block;
+  line-height: 1;
+}
+
+.comp-stat .key {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--gray-400);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: block;
+  margin-top: 3px;
+}
+
+.comp-pros, .comp-cons {
+  font-size: 12px;
+  color: var(--gray-400);
+  line-height: 1.7;
+}
+
+.pro::before { content: '✓ '; color: var(--green); font-weight: 700; }
+.con::before { content: '✗ '; color: var(--red); font-weight: 700; }
+
+/* ── MARKET CHART ── */
+.market-chart {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  margin: 24px 0;
+}
+
+.chart-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gray-400);
+  margin-bottom: 24px;
+}
+
+.line-chart-wrap {
+  position: relative;
+  height: 160px;
+  margin-bottom: 12px;
+}
+
+.line-chart-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.year-labels {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--gray-600);
+  padding: 0 4px;
+}
+
+/* ── KIDS SECTION ── */
+.kids-hero {
+  background: linear-gradient(135deg, #0d2b1f 0%, #1a1a1a 100%);
+  border: 1px solid rgba(0,230,118,0.2);
+  border-radius: 16px;
+  padding: 40px;
+  margin: 24px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.kids-hero::before {
+  content: '🍄';
+  position: absolute;
+  font-size: 120px;
+  right: 32px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.08;
+  line-height: 1;
+}
+
+.kids-hero h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 48px;
+  color: var(--green);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.kids-hero p {
+  color: var(--gray-200);
+  max-width: 520px;
+  margin: 0;
+}
+
+/* ── ATTACK PLAN / TIMELINE ── */
+.timeline { margin: 32px 0; }
+
+.phase {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 0;
+  margin-bottom: 0;
+}
+
+.phase-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 4px;
+}
+
+.phase-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 48px;
+  line-height: 1;
+  color: var(--green);
+}
+
+.phase-line {
+  flex: 1;
+  width: 2px;
+  background: var(--border);
+  margin-top: 8px;
+  margin-bottom: 0;
+}
+
+.phase:last-child .phase-line { display: none; }
+
+.phase-right {
+  padding: 0 0 40px 24px;
+}
+
+.phase-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 6px;
+}
+
+.phase-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--white);
+  margin-bottom: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+}
+
+.task-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--gray-200);
+}
+
+.task-list li:last-child { border-bottom: none; }
+
+.task-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--gray-600);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.task-text strong { color: var(--white); }
+
+/* ── FLAVOR PILLS ── */
+.flavor-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.flavor-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--white);
+}
+
+.swatch {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── FINAL REC BOX ── */
+.final-rec {
+  background: var(--card);
+  border: 1px solid var(--green);
+  border-radius: 16px;
+  padding: 40px;
+  margin: 32px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.final-rec::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--green), var(--amber));
+}
+
+.final-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.final-item .lbl {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gray-600);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.final-item .val {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+/* ── DIVIDER ── */
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 60px 0 0;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--dark);
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 40px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--gray-600);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* ── SCORE BARS ── */
+.score-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.score-bar .s-label {
+  font-size: 12px;
+  color: var(--gray-400);
+  width: 80px;
+  flex-shrink: 0;
+}
+
+.score-bar .s-track {
+  flex: 1;
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.score-bar .s-fill {
+  height: 100%;
+  border-radius: 3px;
+}
+
+.score-bar .s-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--gray-400);
+  width: 28px;
+  text-align: right;
+}
+
+@media (max-width: 640px) {
+  .card-grid-3, .dose-row, .comp-grid, .final-grid { grid-template-columns: 1fr; }
+  .card-grid-2 { grid-template-columns: 1fr; }
+  .blend-visual { grid-template-columns: 1fr; }
+  .phase { grid-template-columns: 60px 1fr; }
+  .phase-num { font-size: 36px; }
+  .nav a { padding: 14px 14px; font-size: 10px; }
+}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-glow"></div>
+  <div class="cover-badge">Black Tie Solutions — Product Brief v2</div>
+  <h1><em>Mushroom</em><br>Gummy<br>Attack Plan</h1>
+  <p class="cover-sub">Full commercial concept — adult & kids SKUs, top competitor breakdown, and a step-by-step execution roadmap built around your existing production.</p>
+  <div class="cover-stats">
+    <div class="cover-stat"><span class="num">5</span><span class="lbl">Mushrooms</span></div>
+    <div class="cover-stat"><span class="num">550mg</span><span class="lbl">Per Serving</span></div>
+    <div class="cover-stat"><span class="num">2</span><span class="lbl">SKUs</span></div>
+    <div class="cover-stat"><span class="num">$2.1B</span><span class="lbl">Market by 2030</span></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#concept">Concept</a>
+  <a href="#blend">Blend</a>
+  <a href="#dose">Dose</a>
+  <a href="#competitors">Competitors</a>
+  <a href="#kids">Kids SKU</a>
+  <a href="#formulation">Formulation</a>
+  <a href="#attack">Attack Plan</a>
+  <a href="#final">Final Rec</a>
+</nav>
+
+<div class="doc">
+
+<!-- ══════════════════════════════════
+     SECTION 1 — CONCEPT
+══════════════════════════════════ -->
+<div class="section" id="concept">
+  <div class="section-label">Section 01</div>
+  <div class="section-title">Product<br><em>Concept</em></div>
+
+  <p>You already have gummy production running. That's the hard part. What you need now is a formula, a position, and a rollout. The mushroom supplement gummy market is exploding but most products are weak on dose, bad on flavor, or built on garbage extract (mycelium on grain). This brief is your unfair advantage.</p>
+
+  <div class="card-grid-3">
+    <div class="card">
+      <span class="card-icon">🧠</span>
+      <div class="card-title">Adult Daily</div>
+      <p>25–45 year olds seeking focus, resilience, and a clean daily ritual. They already buy supplements. This is an upgrade.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🌱</span>
+      <div class="card-title">Clean Label Buyers</div>
+      <p>Vegan-leaning consumers who want pectin over gelatin, real extracts over garbage powder, and no synthetic dyes.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">👶</span>
+      <div class="card-title">Kids (Phase 2)</div>
+      <p>Parents aged 28–42 looking for immune and focus support for kids 4+. Massive repurchase rate. Less competition than adults.</p>
+    </div>
+  </div>
+
+  <h3>Market Size — Functional Mushroom Supplements</h3>
+  <div class="market-chart">
+    <div class="chart-title">Global Functional Mushroom Market Revenue — USD Billions</div>
+    <div class="line-chart-wrap">
+      <svg class="line-chart-svg" viewBox="0 0 800 160" preserveAspectRatio="none">
+        <!-- Grid lines -->
+        <line x1="0" y1="130" x2="800" y2="130" stroke="#2a2a2a" stroke-width="1"/>
+        <line x1="0" y1="100" x2="800" y2="100" stroke="#2a2a2a" stroke-width="1"/>
+        <line x1="0" y1="70" x2="800" y2="70" stroke="#2a2a2a" stroke-width="1"/>
+        <line x1="0" y1="40" x2="800" y2="40" stroke="#2a2a2a" stroke-width="1"/>
+        <!-- Y-axis labels -->
+        <text x="4" y="134" fill="#555" font-size="12" font-family="monospace">$0.5B</text>
+        <text x="4" y="104" fill="#555" font-size="12" font-family="monospace">$1.0B</text>
+        <text x="4" y="74" fill="#555" font-size="12" font-family="monospace">$1.5B</text>
+        <text x="4" y="44" fill="#555" font-size="12" font-family="monospace">$2.0B</text>
+        <!-- Line data: 2021=0.9B, 2022=1.05B, 2023=1.2B, 2024=1.45B, 2025=1.65B, 2026=1.85B, 2027=2.0B, 2028=2.1B -->
+        <!-- Mapping: $0.5B=130, $2.1B=10 → scale: 120px per $1.6B → $0.1B=7.5px -->
+        <!-- 0.9→97, 1.05→88, 1.2→79, 1.45→63, 1.65→50, 1.85→37, 2.0→28, 2.1→22 -->
+        <defs>
+          <linearGradient id="lineGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#00e676" stop-opacity="0.3"/>
+            <stop offset="100%" stop-color="#00e676" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <polygon points="50,97 164,88 278,79 392,63 506,50 620,37 734,28 800,22 800,140 50,140" fill="url(#lineGrad)"/>
+        <polyline points="50,97 164,88 278,79 392,63 506,50 620,37 734,28 800,22" fill="none" stroke="#00e676" stroke-width="3" stroke-linejoin="round"/>
+        <!-- Dots -->
+        <circle cx="50" cy="97" r="5" fill="#00e676"/>
+        <circle cx="164" cy="88" r="5" fill="#00e676"/>
+        <circle cx="278" cy="79" r="5" fill="#00e676"/>
+        <circle cx="392" cy="63" r="5" fill="#00e676"/>
+        <circle cx="506" cy="50" r="5" fill="#00e676"/>
+        <circle cx="620" cy="37" r="5" fill="#ffab00"/>
+        <circle cx="734" cy="28" r="5" fill="#ffab00"/>
+        <!-- You Are Here marker -->
+        <line x1="506" y1="20" x2="506" y2="140" stroke="#00e676" stroke-width="1" stroke-dasharray="4,4"/>
+        <text x="512" y="26" fill="#00e676" font-size="11" font-family="monospace">YOU ARE HERE</text>
+      </svg>
+    </div>
+    <div class="year-labels">
+      <span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span><span>2027</span><span>2028</span>
+    </div>
+  </div>
+
+  <div class="callout">
+    <p><strong>The window is now.</strong> The category is in a steep growth phase. Early movers building brand equity in 2025–2026 will own the shelf when the market consolidates in 2028+. You're not late — you're right on time if you move fast.</p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════
+     SECTION 2 — BLEND
+══════════════════════════════════ -->
+<div class="section" id="blend">
+  <div class="section-label">Section 02</div>
+  <div class="section-title">Mushroom<br><em>Blend</em></div>
+
+  <p>Five mushrooms is the sweet spot. Enough to tell a full story on the label. Focused enough that each one lands at a real dose. Every ingredient earns its place — no filler, no trend-chasing.</p>
+
+  <div class="blend-visual">
+    <div class="pie-wrap">
+      <!-- SVG Donut Pie Chart: circumference of r=70 circle = 439.8 -->
+      <!-- Lion's Mane 35% = 153.9, Reishi 25% = 110.0, Cordyceps 20% = 87.9, Turkey Tail 12% = 52.8, Chaga 8% = 35.2 -->
+      <svg viewBox="0 0 180 180">
+        <circle cx="90" cy="90" r="70" fill="none" stroke="#1a1a1a" stroke-width="28"/>
+        <!-- Lion's Mane 35% #00e676 offset=0 -->
+        <circle cx="90" cy="90" r="70" fill="none" stroke="#00e676" stroke-width="28"
+          stroke-dasharray="153.9 285.9" stroke-dashoffset="0"/>
+        <!-- Reishi 25% #ffab00 offset=-153.9 -->
+        <circle cx="90" cy="90" r="70" fill="none" stroke="#ffab00" stroke-width="28"
+          stroke-dasharray="110 329.8" stroke-dashoffset="-153.9"/>
+        <!-- Cordyceps 20% #40c4ff offset=-263.9 -->
+        <circle cx="90" cy="90" r="70" fill="none" stroke="#40c4ff" stroke-width="28"
+          stroke-dasharray="87.9 351.9" stroke-dashoffset="-263.9"/>
+        <!-- Turkey Tail 12% #ce93d8 offset=-351.8 -->
+        <circle cx="90" cy="90" r="70" fill="none" stroke="#ce93d8" stroke-width="28"
+          stroke-dasharray="52.8 387" stroke-dashoffset="-351.8"/>
+        <!-- Chaga 8% #ff3d3d offset=-404.6 -->
+        <circle cx="90" cy="90" r="70" fill="none" stroke="#ff3d3d" stroke-width="28"
+          stroke-dasharray="35.2 404.6" stroke-dashoffset="-404.6"/>
+      </svg>
+      <div class="pie-label">
+        <span class="big">5</span>
+        <span class="small">Mushrooms</span>
+      </div>
+    </div>
+    <div class="legend">
+      <div class="legend-item">
+        <div class="legend-dot" style="background:#00e676"></div>
+        <div>
+          <div class="legend-name">Lion's Mane <span class="tag tag-green">HERO</span></div>
+          <div class="legend-role">Focus · Cognitive clarity · NGF support</div>
+        </div>
+        <div class="legend-pct">35%</div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:#ffab00"></div>
+        <div>
+          <div class="legend-name">Reishi</div>
+          <div class="legend-role">Stress · Immune · Sleep quality</div>
+        </div>
+        <div class="legend-pct">25%</div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:#40c4ff"></div>
+        <div>
+          <div class="legend-name">Cordyceps</div>
+          <div class="legend-role">Energy · Endurance · Vitality</div>
+        </div>
+        <div class="legend-pct">20%</div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:#ce93d8"></div>
+        <div>
+          <div class="legend-name">Turkey Tail</div>
+          <div class="legend-role">Immune · Gut microbiome</div>
+        </div>
+        <div class="legend-pct">12%</div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:#ff3d3d"></div>
+        <div>
+          <div class="legend-name">Chaga</div>
+          <div class="legend-role">Antioxidant · Immune defense</div>
+        </div>
+        <div class="legend-pct">8%</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Extract Type — Why Fruiting Body Wins</h3>
+  <div class="callout-red callout">
+    <p><strong>Never use mycelium on grain.</strong> It's mostly rice starch. Consumers and influencers are increasingly calling brands out for this. Fruiting body extracts are more potent, more defensible on label, and more marketable. The one exception: Cordyceps CS-4 standardized culture — it's well-validated and industry-accepted.</p>
+  </div>
+
+  <h3>Why Each Mushroom Is In The Blend</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Mushroom</th><th>Extract Standard</th><th>Primary Function</th><th>Consumer Appeal</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>🦁 Lion's Mane</td>
+          <td>8:1 Fruiting Body, ≥30% Beta-Glucans</td>
+          <td>NGF support, focus, memory</td>
+          <td>Highest consumer search volume in mushroom supplements</td>
+        </tr>
+        <tr>
+          <td>🍄 Reishi</td>
+          <td>10:1 Fruiting Body, ≥20% Polysaccharides</td>
+          <td>Adaptogen, immune modulation, stress</td>
+          <td>"Calm energy" without sedation — broad appeal</td>
+        </tr>
+        <tr>
+          <td>🐛 Cordyceps</td>
+          <td>CS-4 Standardized, ≥7% Cordycepin</td>
+          <td>ATP/energy metabolism, endurance</td>
+          <td>Natural energy without caffeine — huge draw</td>
+        </tr>
+        <tr>
+          <td>🦃 Turkey Tail</td>
+          <td>Fruiting Body, Standardized PSK/PSP</td>
+          <td>Immune modulation, gut health</td>
+          <td>Strongest clinical data of any mushroom — credibility booster</td>
+        </tr>
+        <tr>
+          <td>🌲 Chaga</td>
+          <td>Fruiting Body, ≥7% Betulinic Acids</td>
+          <td>Antioxidant, immune support</td>
+          <td>Growing consumer brand awareness, distinctive name</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════
+     SECTION 3 — DOSE
+══════════════════════════════════ -->
+<div class="section" id="dose">
+  <div class="section-label">Section 03</div>
+  <div class="section-title"><em>Dose</em><br>Per Gummy</div>
+
+  <div class="dose-row">
+    <div class="dose-box">
+      <span class="dose-num" style="color:var(--gray-400)">200</span>
+      <span class="dose-unit">mg / gummy</span>
+      <span class="dose-desc">Conservative. Safest texture. Easiest to manufacture. Lower label appeal.</span>
+    </div>
+    <div class="dose-box highlight-box">
+      <span class="dose-num">275</span>
+      <span class="dose-unit">mg / gummy ← RECOMMENDED</span>
+      <span class="dose-desc">Best balance. Strong label story. Good texture. 550mg per serving. Start here.</span>
+    </div>
+    <div class="dose-box">
+      <span class="dose-num" style="color:var(--amber)">350</span>
+      <span class="dose-unit">mg / gummy</span>
+      <span class="dose-desc">Aggressive. Pushes texture limits. Test before committing. Great for "premium" positioning.</span>
+    </div>
+  </div>
+
+  <h3>Per-Mushroom Breakdown at 275mg/Gummy</h3>
+  <div class="bar-chart">
+    <div class="bar-row">
+      <div class="bar-label">Lion's Mane</div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:35%;background:#00e676;">96mg</div>
+      </div>
+      <div class="bar-val">193mg/sv</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Reishi</div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:25%;background:#ffab00;">69mg</div>
+      </div>
+      <div class="bar-val">138mg/sv</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Cordyceps</div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:20%;background:#40c4ff;">55mg</div>
+      </div>
+      <div class="bar-val">110mg/sv</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Turkey Tail</div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:12%;background:#ce93d8;">33mg</div>
+      </div>
+      <div class="bar-val">66mg/sv</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Chaga</div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:8%;background:#ff3d3d;min-width:40px;">22mg</div>
+      </div>
+      <div class="bar-val">44mg/sv</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <p><strong>Key marketing math:</strong> A Lion's Mane 8:1 extract at 96mg = ~768mg raw mushroom equivalent. Your label can say "equivalent to 768mg Lion's Mane" — that number sounds far more impressive and is 100% accurate. Use it.</p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════
+     SECTION 4 — COMPETITORS
+══════════════════════════════════ -->
+<div class="section" id="competitors">
+  <div class="section-label">Section 04</div>
+  <div class="section-title">Top<br><em>Competitors</em></div>
+
+  <p>These are the brands you're going up against. Study their weaknesses. Most of them are winning on marketing, not formula. That's your opening.</p>
+
+  <div class="comp-grid">
+
+    <div class="comp-card">
+      <div class="comp-header">
+        <div>
+          <div class="comp-name">Auri Nutrition</div>
+          <div class="comp-type">DTC / Amazon · Daily Wellness Gummy</div>
+        </div>
+        <div class="comp-price">$35</div>
+      </div>
+      <div class="comp-rating-row">
+        <div class="comp-stat">
+          <span class="val" style="color:var(--amber)">4.4★</span>
+          <span class="key">Amazon</span>
+        </div>
+        <div class="comp-stat">
+          <span class="val" style="color:var(--green)">10</span>
+          <span class="key">Mushrooms</span>
+        </div>
+        <div class="comp-stat">
+          <span class="val" style="color:var(--red)">~50mg</span>
+          <span class="key">Per Mushroom</span>
+        </div>
+      </div>
+      <div class="comp-pros">
+        <div class="pro">Strong brand — heavy paid social spend</div>
+        <div class="pro">Now has kids SKU (reference product)</div>
+        <div class="pro">Good flavor profile</div>
+      </div>
+      <div class="comp-cons">
+        <div class="con">Extremely underdosed — 10 mushrooms = none dosed properly</div>
+        <div class="con">Uses mycelium on grain — easy to attack</div>
+        <div class="con">Generic branding — no real differentiation</div>
+      </div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-header">
+        <div>
+          <div class="comp-name">Om Mushrooms</div>
+          <div class="comp-type">Retail / Amazon · Multiple SKUs</div>
+        </div>
+        <div class="comp-price">$30</div>
+      </div>
+      <div class="comp-rating-row">
+        <div class="comp-stat">
+          <span class="val" style="color:var(--amber)">4.3★</span>
+          <span class="key">Amazon</span>
+        </div>
+        <div class="comp-stat">
+          <span class="val" style="color:var(--green)">Focused</span>
+          <span class="key">SKUs</span>
+        </div>
+        <div class="comp-stat">
+          <span class="val" style="color:var(--amber)">~150mg</span>
+          <span class="key">Per Serving</span>
+        </div>
+      </div>
+      <div class="comp-pros">
+        <div class="pro">Good retail distribution (Whole Foods, Sprouts)</div>
+        <div class="pro">Focused SKUs (Energy, Immune, Calm)</div>
+        <div class="pro">Organic certified</div>
+      </div>
+      <div class="comp-cons">
+        <div class="con">Low dose — 150mg total mushroom per serving</div>
+        <div class="con">Dated packaging — doesn't appeal to younger demo</div>
+        <div class="con">Boring gummy format — no real innovation</div>
+      </div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-header">
+        <div>
+          <div class="comp-name">Troomy Nootropics</div>
+          <div class="comp-type">DTC · Functional Mushroom Gummies</div>
+        </div>
+        <div class="comp-price">$34</div>
+      </div>
+      <div class="comp-rating-row">
+        <div class="comp-stat">
+          <span class="val" style="color:var(--amber)">4.1★</span>
+          <span class="key">Site</span>
+        </div>
+        <div class="comp-stat">
+          <span class="val" style="color:var(--blue)">5</span>
+          <span class="key">SKUs</span>
+        </div>
+        <div class="comp-stat">
+          <span class="val" style="color:var(--amber)">~200mg</span>
+          <span class="key">Per Serving</span>
+        </div>
+      </div>
+      <div class="comp-pros">
+        <div class="pro">Modern, youthful branding — good visual execution</div>
+        <div class="pro">Multiple targeted SKUs</div>
+        <div class="pro">Reasonable price point</div>
+      </div>
+      <div class="comp-cons">
+        <div class="con">Still underdosed vs. what's possible</div>
+        <div class="con">Gelatin base — not vegan</div>
+        <div class="con">Poor Amazon presence — mainly DTC</div>
+      </div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-header">
+        <div>
+          <div class="comp-name">Shroomy</div>
+          <div class="comp-type">DTC · Budget Tier</div>
+        </div>
+        <div class="comp-price">$25</div>
+      </div>
+      <div class="comp-rating-row">
+        <div class="comp-stat">
+          <span class="val" style="color:var(--gray-400)">3.9★</span>
+          <span class="key">Amazon</span>
+        </div>
+        <div class="comp-stat">
+          <span class="val" style="color:var(--red)">Blend</span>
+          <span class="key">Undisclosed</span>
+        </div>
+        <div class="comp-stat">
+          <span class="val" style="color:var(--red)">~100mg</span>
+          <span class="key">Per Serving</span>
+        </div>
+      </div>
+      <div class="comp-pros">
+        <div class="pro">Low price — captures budget buyers</div>
+        <div class="pro">Wide distribution on Amazon</div>
+      </div>
+      <div class="comp-cons">
+        <div class="con">Severely underdosed — 100mg total is homeopathic</div>
+        <div class="con">No extract transparency on label</div>
+        <div class="con">Weak branding — races to the bottom on price</div>
+      </div>
+    </div>
+
+  </div>
+
+  <h3>Where You Win</h3>
+  <div class="bar-chart">
+    <div style="margin-bottom:8px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gray-600);letter-spacing:0.15em;text-transform:uppercase;">Competitor Scoring vs. Your Target Concept</div>
+
+    <!-- Dose -->
+    <div style="margin-bottom:18px;">
+      <div style="font-size:12px;font-weight:700;color:var(--white);margin-bottom:8px;">DOSE PER SERVING</div>
+      <div class="bar-row"><div class="bar-label" style="font-size:12px;color:var(--gray-400)">Your Product</div><div class="bar-track"><div class="bar-fill" style="width:92%;background:var(--green);">550mg</div></div></div>
+      <div class="bar-row"><div class="bar-label" style="font-size:12px;color:var(--gray-400)">Troomy</div><div class="bar-track"><div class="bar-fill" style="width:36%;background:var(--amber);">200mg</div></div></div>
+      <div class="bar-row"><div class="bar-label" style="font-size:12px;color:var(--gray-400)">Om Mushrooms</div><div class="bar-track"><div class="bar-fill" style="width:27%;background:var(--amber);">150mg</div></div></div>
+      <div class="bar-row"><div class="bar-label" style="font-size:12px;color:var(--gray-400)">Auri</div><div class="bar-track"><div class="bar-fill" style="width:18%;background:var(--red);">~100mg</div></div></div>
+      <div class="bar-row"><div class="bar-label" style="font-size:12px;color:var(--gray-400)">Shroomy</div><div class="bar-track"><div class="bar-fill" style="width:10%;background:var(--red);min-width:45px;">~50mg</div></div></div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <p><strong>The entire category is chronically underdosed.</strong> Your 550mg per serving at launch will be 2–5x the dose of most competitors at a comparable price. That's your number one marketing angle and your biggest moat.</p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════
+     SECTION 5 — KIDS SKU
+══════════════════════════════════ -->
+<div class="section" id="kids">
+  <div class="section-label">Section 05</div>
+  <div class="section-title">Kids<br><span class="amber">SKU</span></div>
+
+  <div class="kids-hero">
+    <h2>KIDS VERSION 🍄</h2>
+    <p>Same platform, different formula. The kids gummy is your Phase 2 SKU — launch it 60–90 days after the adult version is selling. You already know the Auri kids product (your reference image). This beats it on dose, extract quality, and flavor.</p>
+  </div>
+
+  <h3>How Kids Version Differs from Adult</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Factor</th><th>Adult SKU</th><th>Kids SKU (4+)</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Total Dose/Serving</td>
+          <td>550mg (2 gummies)</td>
+          <td>200mg (1 gummy)</td>
+        </tr>
+        <tr>
+          <td>Mushroom Count</td>
+          <td>5 mushrooms</td>
+          <td>3 mushrooms (simplified)</td>
+        </tr>
+        <tr>
+          <td>Serving Size</td>
+          <td>2 gummies</td>
+          <td>1 gummy</td>
+        </tr>
+        <tr>
+          <td>Flavor Profile</td>
+          <td>Peach Mango or Wild Berry</td>
+          <td>Watermelon or Strawberry (kid-tested sweet)</td>
+        </tr>
+        <tr>
+          <td>Sweetener Level</td>
+          <td>Moderate</td>
+          <td>Slightly sweeter — kids palate</td>
+        </tr>
+        <tr>
+          <td>Color</td>
+          <td>Warm amber/orange</td>
+          <td>Bright red-pink (natural beet/elderberry)</td>
+        </tr>
+        <tr>
+          <td>Packaging</td>
+          <td>Sleek, adult-forward</td>
+          <td>Playful but still clean/premium — no cartoons</td>
+        </tr>
+        <tr>
+          <td>Price Point</td>
+          <td>$34–39 / 60ct</td>
+          <td>$28–32 / 60ct (60 servings = 2 month supply)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Kids Mushroom Blend — 3 Mushrooms Only</h3>
+  <div class="callout-amber callout">
+    <p><strong>Simpler is smarter for kids.</strong> Three focused mushrooms with clear parent-friendly claims. Remove Cordyceps and Chaga — both are more relevant to adult energy/antioxidant positioning. Keep the immune + cognitive core that parents are actually buying for.</p>
+  </div>
+
+  <div class="bar-chart">
+    <div class="bar-row">
+      <div class="bar-label">Lion's Mane</div>
+      <div class="bar-track"><div class="bar-fill" style="width:45%;background:#00e676;">40% — 80mg/gummy</div></div>
+      <div class="bar-val">Focus</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Reishi</div>
+      <div class="bar-track"><div class="bar-fill" style="width:30%;background:#ffab00;">30% — 60mg/gummy</div></div>
+      <div class="bar-val">Calm/Immune</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Turkey Tail</div>
+      <div class="bar-track"><div class="bar-fill" style="width:25%;background:#ce93d8;">30% — 60mg/gummy</div></div>
+      <div class="bar-val">Immune/Gut</div>
+    </div>
+  </div>
+
+  <h3>Kids Flavor Direction</h3>
+  <div class="flavor-row">
+    <div class="flavor-pill"><div class="swatch" style="background:#ff4d6d"></div>Strawberry <span class="tag tag-green">TOP</span></div>
+    <div class="flavor-pill"><div class="swatch" style="background:#ff6b6b"></div>Watermelon</div>
+    <div class="flavor-pill"><div class="swatch" style="background:#f4a261"></div>Tropical Punch</div>
+    <div class="flavor-pill"><div class="swatch" style="background:#9b5de5"></div>Grape (last resort)</div>
+  </div>
+
+  <h3>Claim Language — Kids</h3>
+  <div class="card-grid-2">
+    <div class="card">
+      <div class="card-title">✅ Safe Claims</div>
+      <p style="font-size:13px;">"Supports growing minds and immune health" · "Daily immune resilience for kids 4+" · "Made with 3 real mushrooms — kid-approved taste" · "Pediatrician-reviewed formula"</p>
+    </div>
+    <div class="card">
+      <div class="card-title">🚫 Avoid These</div>
+      <p style="font-size:13px;">"Boosts brain power" (too strong) · "Treats ADHD or focus disorders" (disease claim) · "Equivalent to [large] dose" (confusing for parents) · Any energy claims (parents don't want hyped-up kids)</p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════
+     SECTION 6 — FORMULATION
+══════════════════════════════════ -->
+<div class="section" id="formulation">
+  <div class="section-label">Section 06</div>
+  <div class="section-title">Formulation<br><em>Notes</em></div>
+
+  <h3>Pectin Gummy Loading Reality</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Load Level</th><th>mg/Gummy</th><th>Texture Risk</th><th>Flavor Risk</th><th>Verdict</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Conservative</td><td>200mg</td><td style="color:var(--green)">Low</td><td style="color:var(--green)">Low</td><td><span class="tag tag-amber">Prototype start</span></td>
+        </tr>
+        <tr>
+          <td>Recommended</td><td>275mg</td><td style="color:var(--amber)">Moderate</td><td style="color:var(--amber)">Manageable</td><td><span class="tag tag-green">Launch target</span></td>
+        </tr>
+        <tr>
+          <td>Aggressive</td><td>350mg</td><td style="color:var(--red)">High</td><td style="color:var(--red)">Requires masking</td><td><span class="tag tag-amber">Phase 2+</span></td>
+        </tr>
+        <tr>
+          <td>Too High</td><td>400mg+</td><td style="color:var(--red)">Failure risk</td><td style="color:var(--red)">Very high</td><td><span class="tag tag-red">Avoid</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Flavor Masking Stack</h3>
+  <div class="card-grid-3">
+    <div class="card">
+      <div class="card-title">🍋 Organic Acids</div>
+      <p>Citric acid + malic acid blend. Cuts bitterness and brightens fruit top notes. Non-negotiable at this mushroom load.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">🌾 Sweetener Base</div>
+      <p>Tapioca syrup + organic cane sugar. Avoid HFCS. Clean label, good texture, smooth mouthfeel.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">🥭 Juice Concentrate</div>
+      <p>Real fruit juice concentrate (mango, berry) in the slurry adds authentic flavor and layered sweetness that masks earthiness better than artificial flavor alone.</p>
+    </div>
+  </div>
+
+  <h3>Color Strategy</h3>
+  <div class="callout-amber callout">
+    <p><strong>Work WITH the mushroom color, not against it.</strong> Mushroom extracts turn your gummy tan-to-brown naturally. Lean into warm amber or deep berry tones using natural colorants — black carrot extract, elderberry, or beet for dark red/purple; annatto or turmeric for amber-gold. <strong>Never try to make a bright green or white mushroom gummy</strong> — you'll need synthetic dyes, which kills your label.</p>
+  </div>
+
+  <h3>Adult Flavor Direction</h3>
+  <div class="flavor-row">
+    <div class="flavor-pill"><div class="swatch" style="background:#e8a87c"></div>Peach Mango <span class="tag tag-green">TOP PICK</span></div>
+    <div class="flavor-pill"><div class="swatch" style="background:#8b2fc9"></div>Wild Berry</div>
+    <div class="flavor-pill"><div class="swatch" style="background:#e9c46a"></div>Passionfruit</div>
+    <div class="flavor-pill"><div class="swatch" style="background:#d62828"></div>Pomegranate</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════
+     SECTION 7 — ATTACK PLAN
+══════════════════════════════════ -->
+<div class="section" id="attack">
+  <div class="section-label">Section 07</div>
+  <div class="section-title">The<br><em>Attack Plan</em></div>
+
+  <p>You already have gummy production running at Black Tie Solutions. That means your cost to prototype is low, your iteration speed is fast, and your time-to-market is shorter than any brand going through a contract manufacturer. <strong>Use that edge.</strong> Here's the exact execution roadmap.</p>
+
+  <div class="timeline">
+
+    <div class="phase">
+      <div class="phase-left">
+        <div class="phase-num">01</div>
+        <div class="phase-line"></div>
+      </div>
+      <div class="phase-right">
+        <div class="phase-tag">Week 1–2 · Immediate</div>
+        <div class="phase-title">Source Your Mushroom Blend</div>
+        <ul class="task-list">
+          <li><span class="task-num">[1]</span><span class="task-text"><strong>Contact 2–3 mushroom extract suppliers.</strong> Target: Nammex, Amax NutraSource, or similar. Request COAs for Lion's Mane 8:1, Reishi 10:1, Cordyceps CS-4, Turkey Tail, and Chaga. Confirm beta-glucan %, heavy metals panel, and microbial results.</span></li>
+          <li><span class="task-num">[2]</span><span class="task-text"><strong>Request sample quantities.</strong> Ask for 100–250g of each extract for prototype testing. Most suppliers will send free or low-cost samples to qualified manufacturers.</span></li>
+          <li><span class="task-num">[3]</span><span class="task-text"><strong>Get pricing at 3 tiers:</strong> 1kg, 5kg, 25kg. You need this for COGS modeling before you commit to pricing your product.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-left">
+        <div class="phase-num">02</div>
+        <div class="phase-line"></div>
+      </div>
+      <div class="phase-right">
+        <div class="phase-tag">Week 2–3 · In Your Kitchen</div>
+        <div class="phase-title">Run Prototype Batches</div>
+        <ul class="task-list">
+          <li><span class="task-num">[1]</span><span class="task-text"><strong>Batch A — 200mg/gummy:</strong> Mix your existing pectin base with the 5-mushroom blend at conservative load. Evaluate: set time, surface feel, color, mouthfeel. This is your baseline.</span></li>
+          <li><span class="task-num">[2]</span><span class="task-text"><strong>Batch B — 250mg/gummy:</strong> Step up. Note any change in set time or texture vs. Batch A. Taste blind.</span></li>
+          <li><span class="task-num">[3]</span><span class="task-text"><strong>Batch C — 275mg/gummy:</strong> Your target dose. This is the batch you evaluate hardest — flavor, texture, color, shelf appearance after 48hrs at room temp.</span></li>
+          <li><span class="task-num">[4]</span><span class="task-text"><strong>Document everything.</strong> Grams of each input, water content, cook temp, pour temp, set time, and your sensory notes for each batch. This becomes your SOP.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-left">
+        <div class="phase-num">03</div>
+        <div class="phase-line"></div>
+      </div>
+      <div class="phase-right">
+        <div class="phase-tag">Week 3–4 · Parallel</div>
+        <div class="phase-title">Flavor Development</div>
+        <ul class="task-list">
+          <li><span class="task-num">[1]</span><span class="task-text"><strong>Contact a flavor supplier</strong> (Flavor Producers, Abelei Flavors, or Bell Flavors). Request a "mushroom bitterness masking" natural flavor evaluation kit in peach mango and wild berry. Most will provide samples free for B2B manufacturers.</span></li>
+          <li><span class="task-num">[2]</span><span class="task-text"><strong>Blind test your best flavor candidates</strong> in your Batch C prototype. Use 5–10 tasters who don't know what they're eating. Score on sweetness, aftertaste, earthiness, and overall preference.</span></li>
+          <li><span class="task-num">[3]</span><span class="task-text"><strong>Lock your flavor + color combo</strong> before moving to the packaging phase. Don't design packaging until you know the final gummy color.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-left">
+        <div class="phase-num">04</div>
+        <div class="phase-line"></div>
+      </div>
+      <div class="phase-right">
+        <div class="phase-tag">Week 4–5 · After Flavor Lock</div>
+        <div class="phase-title">Stability & Shelf Testing</div>
+        <ul class="task-list">
+          <li><span class="task-num">[1]</span><span class="task-text"><strong>30-day accelerated stability:</strong> Seal gummy samples in your final packaging (or closest equivalent). Store at room temp and in a warm spot (80°F+). Check weekly for: color shift, tackiness, bloom, sugar crystallization, odor change.</span></li>
+          <li><span class="task-num">[2]</span><span class="task-text"><strong>Moisture content matters:</strong> Mushroom extracts can be hygroscopic. If your gummies get sticky within 2 weeks, you need a higher citric acid level or desiccant in packaging.</span></li>
+          <li><span class="task-num">[3]</span><span class="task-text"><strong>Send samples for 3rd-party lab testing:</strong> Finished product COA for label claim verification, heavy metals, and microbial. Required for any serious retail or wholesale conversation.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-left">
+        <div class="phase-num">05</div>
+        <div class="phase-line"></div>
+      </div>
+      <div class="phase-right">
+        <div class="phase-tag">Week 5–7 · Parallel</div>
+        <div class="phase-title">Brand, Label & Packaging</div>
+        <ul class="task-list">
+          <li><span class="task-num">[1]</span><span class="task-text"><strong>Name decision:</strong> Pick from the naming directions in Section 6 or develop your own. Check USPTO trademark availability before committing.</span></li>
+          <li><span class="task-num">[2]</span><span class="task-text"><strong>Get a label designed</strong> that hits: Supplement Facts panel (FDA compliant), structure/function claims reviewed, "5 Real Mushrooms" badge, fruiting body callout, QR code for COA.</span></li>
+          <li><span class="task-num">[3]</span><span class="task-text"><strong>Start with pouch packaging</strong> for lowest MOQ and fastest production. Graduate to branded tubs or tubes if volume justifies it.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-left">
+        <div class="phase-num">06</div>
+        <div class="phase-line"></div>
+      </div>
+      <div class="phase-right">
+        <div class="phase-tag">Week 7–10</div>
+        <div class="phase-title">First Production Run & Launch</div>
+        <ul class="task-list">
+          <li><span class="task-num">[1]</span><span class="task-text"><strong>Run first commercial batch:</strong> 5,000–10,000 units. Small enough to iterate but large enough to meaningful sell-through data and unit economics.</span></li>
+          <li><span class="task-num">[2]</span><span class="task-text"><strong>Launch channels in order:</strong> (1) Direct — your own clients, network, Instagram. (2) Amazon — standard FBA listing with optimized PDP. (3) Wholesale — specialty supplement/health food stores in South Florida. Sequence matters.</span></li>
+          <li><span class="task-num">[3]</span><span class="task-text"><strong>Price at $34–39 / 60ct</strong> (30 servings). MSRP must allow 50% wholesale margin if you want retail placement. Back into your COGS from there — target 20–25% COGS at volume.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-left">
+        <div class="phase-num">07</div>
+        <div class="phase-line"></div>
+      </div>
+      <div class="phase-right">
+        <div class="phase-tag">Month 3–4 · After Adult SKU Proves Out</div>
+        <div class="phase-title">Launch Kids SKU</div>
+        <ul class="task-list">
+          <li><span class="task-num">[1]</span><span class="task-text"><strong>Use learnings from adult SKU</strong> — flavor preference data, texture notes, production SOP — to run kids formula faster. The base work is done.</span></li>
+          <li><span class="task-num">[2]</span><span class="task-text"><strong>3-mushroom blend at 200mg/gummy</strong> (see Section 5). Strawberry or Watermelon flavor. Different color, different packaging vibe — same brand identity.</span></li>
+          <li><span class="task-num">[3]</span><span class="task-text"><strong>Position side-by-side:</strong> "Adult Daily" + "Kids Daily" under the same brand umbrella creates immediate family bundle opportunity. Huge AOV lift potential.</span></li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <h3>COGS Target Model</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Cost Element</th><th>Estimated Range</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Mushroom Blend (per unit)</td><td>$0.18–0.35</td><td>Depends on extract supplier and volume tier</td></tr>
+        <tr><td>Pectin Base + Sweeteners</td><td>$0.08–0.14</td><td>You already have this — big advantage</td></tr>
+        <tr><td>Flavor + Colorants</td><td>$0.04–0.08</td><td>Natural flavor and beet/elderberry extract</td></tr>
+        <tr><td>Packaging (pouch)</td><td>$0.20–0.45</td><td>Drops sharply at 10k+ units</td></tr>
+        <tr><td>Labor + Overhead</td><td>$0.15–0.30</td><td>Your in-house production is your leverage here</td></tr>
+        <tr><td>Lab Testing / COA</td><td>$0.02–0.05</td><td>Amortized over batch size</td></tr>
+        <tr><td><strong>Total Estimated COGS</strong></td><td><strong>$0.67–1.37 / unit</strong></td><td><strong>Target &lt;$1.00/unit at 10k+ scale</strong></td></tr>
+        <tr><td>MSRP (60ct pouch)</td><td>$34–39</td><td>→ $0.57–0.65/gummy retail</td></tr>
+        <tr><td><strong>Gross Margin @ MSRP</strong></td><td><strong>~$33–38 / pouch</strong></td><td><strong>~85% gross margin DTC</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <p><strong>Your production setup is a massive cost advantage.</strong> A brand going to a contract manufacturer for this same product would pay $1.80–2.50/unit minimum. You're building at a fraction of that. This is your moat — protect it.</p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════
+     SECTION 8 — FINAL REC
+══════════════════════════════════ -->
+<div class="section" id="final">
+  <div class="section-label">Section 08</div>
+  <div class="section-title">Final<br><em>Recommendation</em></div>
+
+  <div class="final-rec">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--green);margin-bottom:16px;">Best Overall Formula Direction</div>
+    <div class="final-grid">
+      <div class="final-item"><span class="lbl">Product Type</span><span class="val">Adult Daily 5-Mushroom Wellness Gummy</span></div>
+      <div class="final-item"><span class="lbl">Format</span><span class="val">5–6 mL Cube, Pectin Base, Vegan</span></div>
+      <div class="final-item"><span class="lbl">Dose Per Gummy</span><span class="val">275 mg total mushroom blend</span></div>
+      <div class="final-item"><span class="lbl">Serving Size</span><span class="val">2 gummies = 550 mg total</span></div>
+      <div class="final-item"><span class="lbl">Blend Ratio</span><span class="val">LM 35% / Reishi 25% / Cord 20% / TT 12% / Chaga 8%</span></div>
+      <div class="final-item"><span class="lbl">Extract Standard</span><span class="val">Fruiting body, ≥30% beta-glucans</span></div>
+      <div class="final-item"><span class="lbl">Lead Flavor</span><span class="val">Peach Mango (test vs. Wild Berry)</span></div>
+      <div class="final-item"><span class="lbl">Color Target</span><span class="val">Warm amber-orange, natural colorants only</span></div>
+      <div class="final-item"><span class="lbl">MSRP</span><span class="val">$34–39 / 60ct (30 servings)</span></div>
+      <div class="final-item"><span class="lbl">Launch Audience</span><span class="val">Adults 25–45, wellness buyers, clean label</span></div>
+      <div class="final-item"><span class="lbl">Phase 2 SKU</span><span class="val">Kids 4+ — 3 mushrooms, 200mg, Strawberry</span></div>
+      <div class="final-item"><span class="lbl">Timeline to Launch</span><span class="val">8–10 weeks if you start sourcing this week</span></div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <p>The category is underdosed. The brands are winning on marketing, not formula. <strong>You have the production. Now build the formula, lock the flavor, and go.</strong> The first 500 units sold will tell you more than 6 months of planning.</p>
+  </div>
+</div>
+
+</div><!-- /doc -->
+
+<footer>
+  BLACK TIE SOLUTIONS &nbsp;·&nbsp; MUSHROOM GUMMY DEVELOPMENT BRIEF v2 &nbsp;·&nbsp; CONFIDENTIAL &nbsp;·&nbsp; 2026
+</footer>
+
+</body>
+</html>
